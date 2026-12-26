@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#58163a" />
+      <stop offset="62%" stop-color="#280a1c" />
+      <stop offset="100%" stop-color="#14030e" />
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="54%" r="36%">
+      <stop offset="0%" stop-color="#5fe6f5" stop-opacity="0.34" />
+      <stop offset="65%" stop-color="#19b6de" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#19b6de" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b4fbff" />
+      <stop offset="48%" stop-color="#40e8f3" />
+      <stop offset="100%" stop-color="#16a9d8" />
+    </linearGradient>
+    <radialGradient id="belly" cx="50%" cy="88%" r="55%">
+      <stop offset="0%" stop-color="#0a5290" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#0a5290" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)" />
+  <circle cx="256" cy="272" r="190" fill="url(#halo)" />
+
+  <!-- Ground shadow -->
+  <ellipse cx="256" cy="396" rx="134" ry="20" fill="#0d0209" fill-opacity="0.58" />
+
+  <!-- Orbiting bio bubbles -->
+  <circle cx="110" cy="186" r="13" fill="#aef9ff" fill-opacity="0.32" stroke="#b8fbff" stroke-width="3" />
+  <circle cx="404" cy="212" r="17" fill="#aef9ff" fill-opacity="0.28" stroke="#b8fbff" stroke-width="3" />
+  <circle cx="386" cy="138" r="9" fill="#aef9ff" fill-opacity="0.34" stroke="#b8fbff" stroke-width="2.5" />
+
+  <!-- Little rounded mitten arms -->
+  <path d="M138 292 C110 296 98 318 112 336 C126 354 150 340 162 322 Z" fill="url(#body)" stroke="#0b6aa6" stroke-width="11" stroke-linejoin="round" />
+  <path d="M374 292 C402 296 414 318 400 336 C386 354 362 340 350 322 Z" fill="url(#body)" stroke="#0b6aa6" stroke-width="11" stroke-linejoin="round" />
+
+  <!-- Slime dome body -->
+  <path d="M256 128 C346 128 396 204 396 294 C396 362 356 390 256 390 C156 390 116 362 116 294 C116 204 166 128 256 128 Z" fill="url(#body)" stroke="#0b6aa6" stroke-width="14" stroke-linejoin="round" />
+  <path d="M256 136 C338 136 388 206 388 292 C388 355 352 382 256 382 C160 382 124 355 124 292 C124 206 174 136 256 136 Z" fill="url(#belly)" />
+
+  <!-- Glossy highlights -->
+  <path d="M162 232 C170 184 206 154 248 150" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round" stroke-opacity="0.78" />
+  <ellipse cx="348" cy="332" rx="14" ry="9" transform="rotate(-30 348 332)" fill="#ffffff" fill-opacity="0.58" />
+  <circle cx="364" cy="306" r="6" fill="#ffffff" fill-opacity="0.58" />
+
+  <!-- Left eye -->
+  <g>
+    <ellipse cx="210" cy="264" rx="34" ry="42" fill="#ffffff" stroke="#12286a" stroke-width="8" />
+    <ellipse cx="216" cy="268" rx="22" ry="29" fill="#12286a" />
+    <circle cx="206" cy="252" r="9.5" fill="#ffffff" />
+    <circle cx="224" cy="280" r="4.5" fill="#ffffff" />
+  </g>
+
+  <!-- Right eye -->
+  <g>
+    <ellipse cx="302" cy="264" rx="34" ry="42" fill="#ffffff" stroke="#12286a" stroke-width="8" />
+    <ellipse cx="296" cy="268" rx="22" ry="29" fill="#12286a" />
+    <circle cx="286" cy="252" r="9.5" fill="#ffffff" />
+    <circle cx="304" cy="280" r="4.5" fill="#ffffff" />
+  </g>
+
+  <!-- Happy smile -->
+  <path d="M228 324 Q256 350 284 324" fill="none" stroke="#12286a" stroke-width="10" stroke-linecap="round" />
+</svg>

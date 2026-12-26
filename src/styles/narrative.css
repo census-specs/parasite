@@ -1,0 +1,800 @@
+/* === VIEIL ÉCRAN MILITAIRE CRT : TERMINAL UNIQUE DE SÉLECTION DES MISSIONS === */
+.screen.crt-screen {
+  background: radial-gradient(ellipse at center, #0e1611 0%, #050a07 78%, #020503 100%);
+  padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+}
+
+.crt-monitor {
+  position: relative;
+  width: min(860px, 100%);
+  height: min(680px, calc(100vh - 24px));
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 16px;
+  border-radius: 28px;
+  background: linear-gradient(165deg, #5c6152 0%, #43483c 44%, #2d3128 100%);
+  border: 4px solid #1a1e16;
+  box-shadow:
+    inset 0 3px 0 rgba(226, 232, 210, 0.34),
+    inset 0 -6px 10px rgba(10, 12, 8, 0.5),
+    0 22px 52px rgba(0, 0, 0, 0.78);
+  box-sizing: border-box;
+  font-family: 'IBM Plex Mono', 'Courier New', ui-monospace, monospace;
+}
+
+.crt-screw {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #7a7f70, #23261f);
+  border: 1px solid #151812;
+  pointer-events: none;
+}
+
+.crt-screw.tl { top: 10px; left: 10px; }
+.crt-screw.tr { top: 10px; right: 10px; }
+.crt-screw.bl { bottom: 10px; left: 10px; }
+.crt-screw.br { bottom: 10px; right: 10px; }
+
+.crt-top-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 10px 10px;
+  color: #d6dcc9;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.crt-brand-plate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: #23281e;
+  border: 1px solid #131711;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.crt-plate-sep {
+  opacity: 0.55;
+}
+
+.crt-leds {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.crt-led {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: #c2cab5;
+  white-space: nowrap;
+}
+
+.crt-led-bulb {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid #121710;
+}
+
+.crt-led-bulb.green {
+  background: #3be87a;
+  box-shadow: 0 0 8px rgba(59, 232, 122, 0.85);
+}
+
+.crt-led-bulb.amber {
+  background: #e9b13b;
+  box-shadow: 0 0 7px rgba(233, 177, 59, 0.72);
+}
+
+/* Cavité sombre enfoncée autour du tube cathodique */
+.crt-bezel-cavity {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  border-radius: 42px;
+  background: linear-gradient(180deg, #1b1f18 0%, #2a2f25 50%, #171a14 100%);
+  box-shadow:
+    inset 0 8px 18px rgba(0, 0, 0, 0.75),
+    inset 0 -3px 6px rgba(255, 255, 255, 0.08),
+    0 2px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Surface du verre CRT bombé aux coins fortement arrondis */
+.crt-glass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 34px;
+  background: radial-gradient(ellipse at 50% 42%, #0f301e 0%, #071c12 62%, #030e08 100%);
+  border: 3px solid #0b140e;
+  box-shadow:
+    inset 0 0 56px rgba(48, 214, 114, 0.16),
+    inset 0 0 22px rgba(0, 0, 0, 0.85),
+    0 0 18px rgba(52, 214, 116, 0.14);
+  color: #9ffcb8;
+  will-change: transform, opacity;
+}
+
+/* Lignes de balayage CRT discrètes */
+.crt-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.2) 3px,
+    rgba(0, 0, 0, 0.2) 4px
+  );
+  z-index: 6;
+}
+
+/* Reflet de courbure bombée & vignettage des bords */
+.crt-curve-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 115% 85% at 50% 18%, rgba(210, 255, 224, 0.11) 0%, rgba(210, 255, 224, 0) 48%),
+    radial-gradient(ellipse 90% 90% at 50% 50%, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.56) 100%);
+  z-index: 7;
+}
+
+/* Ligne horizontale d'interférence (inactive par défaut) */
+.crt-sweep-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    rgba(140, 255, 178, 0) 0%,
+    rgba(190, 255, 212, 0.65) 28%,
+    rgba(232, 255, 240, 0.85) 50%,
+    rgba(190, 255, 212, 0.65) 72%,
+    rgba(140, 255, 178, 0) 100%
+  );
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  z-index: 8;
+}
+
+.crt-static-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(170, 255, 198, 0.12) 0px,
+    rgba(0, 0, 0, 0.12) 1px,
+    rgba(170, 255, 198, 0.04) 2px
+  );
+  z-index: 8;
+}
+
+/* Interférences ponctuelles et irrégulières (GPU transform/opacity uniquement) */
+.crt-glass.glitch-sweep .crt-sweep-line {
+  opacity: 0.72;
+  animation: crtSweep 310ms linear forwards;
+}
+
+.crt-glass.glitch-jitter {
+  animation: crtJitter 160ms steps(2, end) forwards;
+}
+
+.crt-glass.glitch-jitter .crt-static-veil {
+  opacity: 0.45;
+}
+
+.crt-glass.glitch-distort {
+  animation: crtDistort 165ms ease-out forwards;
+}
+
+.crt-glass.glitch-distort .crt-sweep-line {
+  opacity: 0.5;
+  transform: translateY(180px);
+}
+
+@keyframes crtSweep {
+  0% { transform: translateY(-4px); opacity: 0.25; }
+  45% { opacity: 0.72; }
+  100% { transform: translateY(560px); opacity: 0; }
+}
+
+@keyframes crtJitter {
+  0% { transform: translateX(0); opacity: 1; }
+  25% { transform: translateX(-2px); opacity: 0.9; }
+  60% { transform: translateX(2px); opacity: 0.95; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes crtDistort {
+  0% { transform: skewX(0deg) translateX(0); opacity: 1; }
+  35% { transform: skewX(-1.4deg) translateX(1.5px); opacity: 0.9; }
+  70% { transform: skewX(0.9deg) translateX(-1px); opacity: 0.96; }
+  100% { transform: skewX(0deg) translateX(0); opacity: 1; }
+}
+
+.crt-screen-content {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 18px 22px 14px;
+  box-sizing: border-box;
+  text-shadow: 0 0 8px rgba(72, 240, 128, 0.35);
+}
+
+.crt-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(114, 245, 156, 0.32);
+}
+
+.crt-header h2 {
+  margin: 0;
+  font-size: clamp(16px, 2.8vw, 22px);
+  letter-spacing: 0.1em;
+  color: #caffda;
+}
+
+.crt-header-count {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #7ee39f;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.crt-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 4px 10px 0;
+  touch-action: pan-y;
+}
+
+.crt-list::-webkit-scrollbar {
+  width: 7px;
+}
+
+.crt-list::-webkit-scrollbar-thumb {
+  background: rgba(118, 245, 158, 0.35);
+  border-radius: 4px;
+}
+
+button.crt-row {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  padding: 11px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(116, 245, 156, 0.2);
+  background: rgba(12, 46, 29, 0.42);
+  color: #a9f7bf;
+  box-shadow: none;
+  font-family: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+button.crt-row:hover {
+  background: rgba(28, 86, 54, 0.46);
+  border-color: rgba(148, 255, 182, 0.52);
+}
+
+button.crt-row:active {
+  transform: none;
+  box-shadow: none;
+}
+
+button.crt-row.selected {
+  background: rgba(74, 214, 120, 0.24);
+  border-color: #a8ffc1;
+  box-shadow: inset 0 0 18px rgba(82, 245, 138, 0.22);
+  color: #ecfff1;
+}
+
+button.crt-row.locked {
+  color: #5b8569;
+  border-color: rgba(91, 133, 105, 0.24);
+  background: rgba(8, 24, 16, 0.55);
+  text-shadow: none;
+}
+
+button.crt-row.locked.selected {
+  border-color: #82ad90;
+  background: rgba(34, 62, 45, 0.38);
+  color: #93bd9f;
+}
+
+button.crt-row.done {
+  border-color: rgba(235, 212, 102, 0.42);
+}
+
+.crt-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.crt-row-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: clamp(13px, 2.3vw, 15px);
+  font-weight: 700;
+}
+
+.crt-cursor {
+  width: 12px;
+  flex: none;
+  color: #d6ffe1;
+  animation: crtBlink 1s steps(2, start) infinite;
+}
+
+@keyframes crtBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.28; }
+}
+
+.crt-row-num {
+  color: #79e69b;
+  font-variant-numeric: tabular-nums;
+}
+
+button.crt-row.locked .crt-row-num {
+  color: #51755d;
+}
+
+.crt-row-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crt-status {
+  flex: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.crt-status.open {
+  color: #77ff9f;
+}
+
+.crt-status.progress {
+  color: #8ceeff;
+}
+
+.crt-status.done {
+  color: #ffe27a;
+}
+
+.crt-status.locked {
+  color: #5b8569;
+}
+
+.crt-row-desc {
+  padding-left: 20px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #8cdca5;
+}
+
+button.crt-row.selected .crt-row-desc {
+  color: #d4ffe0;
+}
+
+button.crt-row.locked .crt-row-desc {
+  color: #4f725b;
+}
+
+.crt-row-record {
+  padding-left: 20px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #ffe27a;
+  font-variant-numeric: tabular-nums;
+}
+
+.crt-row-record.pending {
+  color: #84b898;
+}
+
+.crt-console-bar {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(114, 245, 156, 0.28);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+}
+
+.crt-readout {
+  color: #a6f7bd;
+}
+
+.crt-readout.muted {
+  color: #6ca680;
+}
+
+.crt-notice {
+  color: #ffd370;
+  text-shadow: 0 0 8px rgba(255, 198, 72, 0.45);
+}
+
+/* Courte transition de chargement intégrée à l'écran CRT */
+.crt-boot-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 18, 11, 0.92);
+  padding: 20px;
+}
+
+.crt-boot-box {
+  width: min(360px, 100%);
+  text-align: center;
+  color: #c8ffda;
+  text-shadow: 0 0 10px rgba(96, 255, 146, 0.5);
+}
+
+.crt-boot-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.crt-boot-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #86e6a6;
+}
+
+.crt-boot-bar {
+  margin-top: 14px;
+  height: 12px;
+  border: 2px solid #80f7a3;
+  border-radius: 3px;
+  padding: 2px;
+  background: #031009;
+}
+
+.crt-boot-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: #78fa9f;
+  animation: crtLoadFill 440ms ease-out forwards;
+}
+
+@keyframes crtLoadFill {
+  from { transform: scaleX(0.08); }
+  to { transform: scaleX(1); }
+}
+
+/* Panneau physique inférieur du moniteur */
+.crt-deck {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 8px 2px;
+}
+
+.crt-hw-cluster {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.crt-vents {
+  display: flex;
+  gap: 4px;
+}
+
+.crt-vents span {
+  display: block;
+  width: 4px;
+  height: 22px;
+  border-radius: 2px;
+  background: #1c2018;
+  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.7), 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.crt-dial-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.crt-dial {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #484d40, #1f221b);
+  border: 2px solid #131610;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
+}
+
+.crt-dial.small {
+  width: 18px;
+  height: 18px;
+}
+
+.crt-dial i {
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 2px;
+  height: 6px;
+  margin-left: -1px;
+  background: #b8c2a8;
+  transform: rotate(-28deg);
+  transform-origin: center bottom;
+}
+
+.crt-dial.small i {
+  height: 4px;
+  transform: rotate(35deg);
+}
+
+.crt-btn-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+button.crt-key {
+  min-height: 44px;
+  padding: 9px 18px;
+  border-radius: 7px;
+  border: 2px solid #161b13;
+  background: linear-gradient(180deg, #626959 0%, #41473b 100%);
+  color: #edf3e6;
+  font-family: 'IBM Plex Mono', 'Courier New', ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 0 #1b1f17, inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+button.crt-key.primary {
+  background: linear-gradient(180deg, #74c97e 0%, #3d8a4b 100%);
+  color: #081c0c;
+  box-shadow: 0 4px 0 #16301b, inset 0 1px 0 rgba(220, 255, 224, 0.45);
+}
+
+button.crt-key.back {
+  background: linear-gradient(180deg, #6e5955 0%, #4a3a37 100%);
+  box-shadow: 0 4px 0 #211816, inset 0 1px 0 rgba(255, 225, 220, 0.2);
+}
+
+button.crt-key:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #1b1f17;
+}
+
+button.crt-key:disabled {
+  background: #333a30;
+  color: #6d7868;
+  box-shadow: 0 3px 0 #1a1e18;
+  cursor: not-allowed;
+}
+
+.crt-hw-right {
+  display: flex;
+  align-items: center;
+}
+
+.crt-power-cap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 22px;
+  border-radius: 4px;
+  background: #8a312d;
+  border: 2px solid #291311;
+  color: #ffdfd8;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  box-shadow: inset 0 1px 0 rgba(255, 190, 180, 0.3), 0 2px 0 #191312;
+}
+
+/* === BANDEAU RADIO & OBJECTIF EN ENTRAÎNEMENT (DISCRET <= 15% HAUTEUR) === */
+.training-radio {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  width: min(500px, calc(100% - 124px));
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: rgba(11, 30, 20, 0.88);
+  border: 2px solid #5fd983;
+  color: #e4ffec;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.training-radio-speaker {
+  font-weight: 700;
+  color: #82f79d;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  margin-right: 6px;
+}
+
+.training-radio.speaker-slime {
+  border-color: #6af3ff;
+  background: rgba(10, 28, 38, 0.9);
+}
+
+.training-radio.speaker-slime .training-radio-speaker {
+  color: #79f7ff;
+}
+
+.training-radio.speaker-system {
+  border-color: #e56eff;
+  background: rgba(28, 10, 42, 0.94);
+}
+
+.training-radio.speaker-system .training-radio-speaker {
+  color: #ff9cf5;
+}
+
+.training-tip {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: #bceec9;
+  font-weight: 500;
+}
+
+/* Responsive mobile Android portrait & paysage */
+@media (max-width: 680px) {
+  .crt-monitor {
+    height: calc(100vh - 16px);
+    padding: 12px 12px 12px;
+    border-radius: 22px;
+  }
+
+  .crt-bezel-cavity {
+    padding: 8px;
+    border-radius: 28px;
+  }
+
+  .crt-glass {
+    border-radius: 22px;
+  }
+
+  .crt-screen-content {
+    padding: 14px 14px 10px;
+  }
+
+  .crt-deck {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding-top: 10px;
+  }
+
+  .crt-hw-cluster,
+  .crt-hw-right {
+    display: none;
+  }
+
+  .crt-btn-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  button.crt-key {
+    flex: 1;
+    padding: 10px 10px;
+    font-size: 12px;
+  }
+
+  .crt-row-desc {
+    padding-left: 0;
+  }
+
+  .crt-row-record {
+    padding-left: 0;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 430px) {
+  .crt-monitor {
+    padding: 10px 14px 8px;
+    border-radius: 20px;
+  }
+
+  .crt-top-strip {
+    padding-bottom: 6px;
+  }
+
+  .crt-bezel-cavity {
+    padding: 7px;
+    border-radius: 26px;
+  }
+
+  .crt-glass {
+    border-radius: 20px;
+  }
+
+  .crt-screen-content {
+    padding: 10px 14px 8px;
+  }
+
+  .crt-deck {
+    padding-top: 8px;
+  }
+
+  .crt-hw-cluster,
+  .crt-hw-right {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-cursor,
+  .crt-sweep-line,
+  .crt-glass,
+  .crt-boot-fill {
+    animation: none !important;
+  }
+}

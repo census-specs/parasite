@@ -1,0 +1,23 @@
+#controls{position:absolute;left:0;right:0;bottom:0;pointer-events:none;padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}
+#controls>*{pointer-events:auto}
+#joy{position:absolute;left:max(6px,env(safe-area-inset-left,0px));bottom:max(0px,env(safe-area-inset-bottom,0px));padding:16px 10px 16px 10px;touch-action:none;transform:scale(var(--cs,1));transform-origin:left bottom}
+#joyBase{position:relative;width:128px;height:128px;border-radius:50%;background:rgba(255,244,234,.1);border:2px solid rgba(255,244,234,.34);color:rgba(255,244,234,.6);pointer-events:none}
+#joyBase svg{position:absolute;inset:0;width:100%;height:100%}
+#knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,244,234,.34);border:2px solid rgba(255,244,234,.65)}
+#joy.on #knob{background:rgba(95,230,245,.7);border-color:var(--slime)}
+.pad{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:rgba(255,244,234,.14);border:2px solid rgba(255,244,234,.38);color:var(--ink);transition:background .08s;touch-action:none;padding:0;box-shadow:none}
+.pad.on{background:rgba(95,230,245,.55);border-color:var(--slime)}
+/* commandes : joystick à gauche, quatre boutons en carré à droite ; tient dès 320 px de large */
+#acts{position:absolute;right:max(6px,env(safe-area-inset-right,0px));bottom:max(0px,env(safe-area-inset-bottom,0px));display:flex;align-items:flex-end;gap:10px;padding:22px 18px 22px 22px;transform:scale(var(--cs,1));transform-origin:right bottom}
+#controls #acts{display:grid;grid-template-columns:auto auto;gap:10px;align-items:center;justify-items:center;padding:12px 10px 20px;transform:scale(var(--cs,1));transform-origin:right bottom}
+.pad svg{width:30px;height:30px;pointer-events:none}
+#bJ svg{width:44px;height:44px}#bA svg{width:36px;height:36px}
+#bJ,#bF{width:80px;height:80px}
+#bA,#bD{width:62px;height:62px}
+#bF{position:relative;touch-action:none;background:rgba(255,122,140,.4);border-color:#fff4ea}
+#bF.on{background:rgba(255,122,140,.85)}
+#bF svg{width:42px;height:42px}#bD svg{width:34px;height:34px}
+#aimDot{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff4ea;box-shadow:0 0 0 3px #ff7a8c;opacity:0;pointer-events:none}
+#app.left #joy{left:auto;right:max(6px,env(safe-area-inset-right,0px));transform-origin:right bottom}
+#app.left #acts{right:auto;left:max(6px,env(safe-area-inset-left,0px));transform-origin:left bottom;flex-direction:row-reverse}
+#app.left #controls #acts{right:auto;left:max(6px,env(safe-area-inset-left,0px));transform-origin:left bottom;direction:rtl}
